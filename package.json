@@ -59,7 +59,7 @@
     "@angular/compiler-cli": "^22.3.0",
     "@eslint/js": "^10.0.1",
     "@types/jasmine": "^7.0.0",
-    "@types/node": "^24.13.3",
+    "@types/node": "^26.6.6",
     "@types/office-js": "^1.0.618",
     "@types/office-runtime": "^1.0.40",
     "eslint": "^10.15.0",
