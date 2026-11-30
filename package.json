@@ -37,7 +37,7 @@
     "@angular/router": "^22.3.0",
     "@iharbeck/ngx-virtual-scroller": "^20.0.0",
     "@ngneat/dialog": "^5.2.1",
-    "@sentry/angular": "^10.69.0",
+    "@sentry/angular": "^11.16.0",
     "@sentry/cli": "^3.8.2",
     "core-js": "^3.51.0",
     "diff": "^9.0.0",
