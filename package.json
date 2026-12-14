@@ -27,13 +27,13 @@
     "dev-server-port": 4200
   },
   "dependencies": {
-    "@angular/animations": "^22.3.0",
+    "@angular/animations": "^22.3.2",
     "@angular/common": "^22.3.2",
     "@angular/compiler": "^22.3.2",
     "@angular/core": "^22.3.2",
     "@angular/forms": "^22.3.2",
     "@angular/platform-browser": "^22.3.2",
-    "@angular/platform-browser-dynamic": "^22.3.0",
+    "@angular/platform-browser-dynamic": "^22.3.2",
     "@angular/router": "^22.3.2",
     "@iharbeck/ngx-virtual-scroller": "^20.0.0",
     "@ngneat/dialog": "^5.2.1",
