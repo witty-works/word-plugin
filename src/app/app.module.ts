@@ -10,7 +10,6 @@ import { ErrorsListComponent } from './spellchecker/errors-list/errors-list.comp
 import { ErrorComponent } from './spellchecker/error/error.component';
 import { HighlightPipe } from './pipes/highlight.pipe';
 import { NgxSpinnerModule } from "ngx-spinner";
-import { BrowserAnimationsModule } from "@angular/platform-browser/animations";
 import { VirtualScrollerModule } from "@iharbeck/ngx-virtual-scroller";
 import { FormsModule } from "@angular/forms";
 import { HttpClientModule } from "@angular/common/http";
@@ -30,7 +29,6 @@ import * as Sentry from "@sentry/angular";
   ],
   imports: [
     BrowserModule,
-    BrowserAnimationsModule,
     HttpClientModule,
     NgxSpinnerModule,
     VirtualScrollerModule,

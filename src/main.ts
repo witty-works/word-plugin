@@ -1,5 +1,5 @@
 import { enableProdMode, provideZoneChangeDetection } from '@angular/core';
-import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
+import { platformBrowser } from '@angular/platform-browser';
 
 import { AppModule } from './app/app.module';
 import { environment } from './environments/environment';
@@ -11,7 +11,7 @@ if (environment.production) {
 
 Office.initialize = () => {
   // Bootstrap the app
-  platformBrowserDynamic()
+  platformBrowser()
     .bootstrapModule(AppModule, { applicationProviders: [provideZoneChangeDetection()], })
     .catch(error => console.error(error));
 };
