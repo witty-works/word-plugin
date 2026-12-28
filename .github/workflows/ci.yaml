@@ -1,0 +1,37 @@
+name: CI
+
+# Lint, the production build and the unit tests in headless Chrome. None of
+# these steps needs a service or a secret. SonarCloud analyses the repository
+# through its GitHub app, outside this workflow.
+
+# Pull requests are tested as a pull request; pushes only on the long-lived
+# branches, so a pull request's pushes are not tested twice.
+on:
+  push:
+    branches: [dev, main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    # A hung test run would otherwise hold the runner for six hours.
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          cache: "npm"
+      # No install scripts: the build and the tests need none, and a
+      # compromised dependency gets no chance to run code here.
+      - run: npm ci --ignore-scripts
+      - run: npm run lint
+      - run: npm run build
+      # karma.conf.js watches and opens a visible Chrome for local work; here
+      # the suite runs once in the runner's headless Chrome.
+      - run: npx ng test --watch=false --browsers=ChromeHeadless
