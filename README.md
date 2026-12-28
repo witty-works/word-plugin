@@ -20,7 +20,6 @@ Every component we set out to release is now public:
 | Rule editor | [rule-editor](https://github.com/witty-works/rule-editor) | Manages the review rules via Django Admin |
 | Dashboard | [dashboard](https://github.com/witty-works/dashboard) | Administration UI, accounts and organizations |
 | Rule data prep | [nlp_jupyter_notebook](https://github.com/witty-works/nlp_jupyter_notebook) | Pre-processes CSV rule data for the API |
-| Release tooling | [make-release](https://github.com/witty-works/make-release) | Version bump, Sentry release and push, used by this repo |
 
 The hosted service these point at by default (`api.witty.works`,
 `dashboard.witty.works`) requires a Witty account. To run the stack yourself,
