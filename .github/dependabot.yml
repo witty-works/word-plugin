@@ -16,6 +16,14 @@ updates:
       default-days: 7
     labels:
       - dependencies
+    ignore:
+      # zone.js 0.16.4 overwrites describe, it and the other functions on
+      # Jasmine's Env object, which jasmine-core 7 makes read-only, so the
+      # tests do not start (#525). This also holds back later major versions;
+      # remove it once a zone.js release supports jasmine-core 7.
+      - dependency-name: jasmine-core
+        update-types:
+          - version-update:semver-major
     groups:
       # Minor and patch updates in one weekly pull request; major versions
       # come one pull request each, because they can need code changes.
