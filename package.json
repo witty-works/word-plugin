@@ -74,12 +74,14 @@
     "typescript-eslint": "^8.76.0"
   },
   "//": [
-    "overrides: @microsoft/teamsfx-core 3.1.5 asks for glob ^13, which needs minimatch 10 (GHSA-g3hv-75wg-m249). glob 14 depends on minimatch 11 and keeps the glob() call with the nodir and dot options that teamsfx-core makes. Remove the override once teamsfx-core moves to glob 14."
+    "overrides: @microsoft/teamsfx-core 3.1.5 asks for glob ^13, which needs minimatch 10 (GHSA-g3hv-75wg-m249). glob 14 depends on minimatch 11 and keeps the glob() call with the nodir and dot options that teamsfx-core makes. Remove the override once teamsfx-core moves to glob 14.",
+    "overrides: linkedom 0.18.15, which teamsfx-core uses, asks for htmlparser2 ^10, which depends on domutils ^3; domutils is fixed only in 4.1.0 (GHSA-42h4-gpjh-8xhf, GHSA-pvqx-4ghw-x6gp, GHSA-qx47-vpjg-465w). linkedom uses only htmlparser2's Parser, and htmlparser2 takes getFeed and the query functions from domutils, which 4.x keeps; it drops only the domhandler re-exports such as isTag and hasChildren, which nothing here uses. The override is global so that the copies css-select and beasties had locked move too; their ranges already accept 4.1. Remove it once linkedom moves to htmlparser2 11 or later (WebReflection/linkedom#377, #380)."
   ],
   "overrides": {
     "@microsoft/teamsfx-core": {
       "glob": "^14.0.6"
-    }
+    },
+    "domutils": "^4.1.0"
   },
   "engines": {
     "node": "^22.22.3 || ^24.15.0 || >=26.0.0"
