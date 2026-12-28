@@ -1,8 +1,8 @@
-# Dependabot reads package.json and package-lock.json. Security updates are
-# switched on in the repository settings and open pull requests against the
-# default branch, dev; the options below shape them and the weekly version
-# updates. The repository has no GitHub Actions workflows, so there is no
-# github-actions entry.
+# Dependabot reads package.json, package-lock.json and the workflows in
+# .github/workflows. Security updates are switched on in the repository
+# settings and open pull requests against the default branch, dev; the options
+# below shape them and the weekly version updates, for the npm packages and
+# the GitHub Actions in .github/workflows.
 version: 2
 updates:
   - package-ecosystem: npm
@@ -20,6 +20,28 @@ updates:
       # Minor and patch updates in one weekly pull request; major versions
       # come one pull request each, because they can need code changes.
       npm:
+        applies-to: version-updates
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
+  # The actions are pinned to a commit; Dependabot moves the pin and the
+  # version comment next to it together.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    # The same one-week wait as for npm.
+    cooldown:
+      default-days: 7
+    labels:
+      - dependencies
+    groups:
+      # Minor and patch updates in one weekly pull request; major versions
+      # come one pull request each.
+      github-actions:
         applies-to: version-updates
         patterns:
           - "*"
