@@ -34,4 +34,4 @@ jobs:
       - run: npm run build
       # karma.conf.js watches and opens a visible Chrome for local work; here
       # the suite runs once in the runner's headless Chrome.
-      - run: npx ng test --watch=false --browsers=ChromeHeadless
+      - run: npm test -- --watch=false --browsers=ChromeHeadless
